@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Game ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>Привет ❤️</h2>
+    <p>Готов пройти маленькую игру?</p>
+    <a href="question.html" class="btn">Да 💖</a>
+    <button class="btn" id="noBtn">Нет 😢</button>
+</div>
+
+<script src="hearts.js"></script>
+<audio autoplay loop src="music/love.mp3"></audio>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+function moveBtn(){
+    noBtn.style.position="absolute";
+    noBtn.style.left=Math.random()*(window.innerWidth-100)+"px";
+    noBtn.style.top=Math.random()*(window.innerHeight-50)+"px";
+}
+noBtn.addEventListener("mouseover",moveBtn);
+noBtn.addEventListener("touchstart",moveBtn);
+</script>
+
+</body>
+</html>
+

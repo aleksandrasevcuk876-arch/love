@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вопросы ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2 id="question">Кто самая красивая девушка? 😌</h2>
+    <button class="btn" onclick="correct()">Ты ❤️</button>
+    <button class="btn" onclick="wrong()">Другая</button>
+</div>
+
+<script src="hearts.js"></script>
+<audio autoplay loop src="music/love.mp3"></audio>
+
+<script>
+let step=0;
+let questions=[
+ "Кто самая красивая девушка? 😌",
+ "Кто всегда прав? 😏",
+ "Кого ты любишь больше всего? ❤️",
+ "Кто делает твою жизнь лучше? 💕"
+];
+
+function correct(){
+ step++;
+ if(step<questions.length){
+   document.getElementById("question").innerText=questions[step];
+ } else location.href="game.html";
+}
+
+function wrong(){
+ if(document.getElementById("meme"))return;
+ let img=document.createElement("img");
+ img.src="mem.png";
+ img.className="meme";
+ img.id="meme";
+ document.body.appendChild(img);
+ setTimeout(()=>img.remove(),2000);
+}
+</script>
+
+</body>
+</html>

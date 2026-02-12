@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Игра ❤️</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#heart{font-size:50px;position:absolute;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<h3 style="z-index:2;position:relative;">Поймай 5 сердечек ❤️</h3>
+<div id="heart">❤️</div>
+
+<script src="hearts.js"></script>
+<audio autoplay loop src="music/love.mp3"></audio>
+
+<script>
+let heart=document.getElementById("heart");
+let count=0;
+function move(){
+ heart.style.left=Math.random()*80+"vw";
+ heart.style.top=Math.random()*80+"vh";
+}
+function catchH(){
+ count++;
+ if(count>=5)location.href="final.html";
+ move();
+}
+heart.onclick=catchH;
+heart.ontouchstart=catchH;
+move();
+</script>
+
+</body>
+</html>
